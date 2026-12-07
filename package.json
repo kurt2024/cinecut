@@ -1,0 +1,16 @@
+{
+  "name": "cinecut-studio-pro",
+  "version": "1.0.0",
+  "description": "CineCut Studio Pro - NLE Video & Retro LUT Editör",
+  "main": "www/index.html",
+  "scripts": {
+    "build": "echo 'Static web app ready'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
