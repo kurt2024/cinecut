@@ -1,0 +1,58 @@
+name: Build CineCut Studio Pro APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu İndir (Checkout)
+        uses: actions/checkout@v4
+
+      - name: Node.js Kurulumu
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Java 17 Kurulumu
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Bağımlılıkları Yükle (Lock dosyası olmadan çalışır)
+        run: npm install --no-audit --no-fund
+
+      - name: www Klasörünü Doğrula
+        run: |
+          mkdir -p www
+          if [ -f "cinecut-studio-pro.html" ] && [ ! -f "www/index.html" ]; then
+            cp cinecut-studio-pro.html www/index.html
+          fi
+          ls -la www/
+
+      - name: Android Platformunu Ekle ve Senkronize Et
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Medya, Kamera ve Depolama İzinlerini Ekle
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />\n    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />\n    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />|' $MANIFEST
+
+      - name: Gradle ile Debug APK Derle
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Oluşturulan APK Dosyasını Yükle (Artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: CineCut-Studio-Pro-Debug-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
