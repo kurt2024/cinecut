@@ -1,0 +1,11 @@
+{
+  "name": "CineStudio Pro — Uzman Video &am",
+  "short_name": "CineStudio P",
+  "id": "com.kurt27.cinestudio_pro_uzm_qnijv6n",
+  "version": "1.2.0",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#06b6d4",
+  "icons": []
+}

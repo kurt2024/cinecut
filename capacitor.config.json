@@ -1,0 +1,24 @@
+{
+  "appId": "com.kurt27.cinestudio_pro_uzm_qnijv6n",
+  "appName": "CineStudio Pro — Uzman Video &am",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "buildOptions": {
+      "keystorePath": "",
+      "keystoreAlias": ""
+    }
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon_config_sample",
+      "iconColor": "#06b6d4",
+      "sound": ""
+    }
+  }
+}
